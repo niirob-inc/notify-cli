@@ -21,7 +21,7 @@ given release). Read it first if you like: it is short.
 With Go 1.25 or later:
 
 ```sh
-go install github.com/niirob-inc/notify-cli@latest
+go install github.com/niirob-inc/notify-cli/cmd/notify@latest
 ```
 
 Or download an archive for macOS, Linux or Windows (amd64 and arm64) from

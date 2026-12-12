@@ -24,7 +24,7 @@ func main() {
 }
 
 // buildVersion is the release's version, else the module version go install
-// recorded (go install github.com/niirob-inc/notify-cli@v1.0.0), else dev.
+// recorded (go install github.com/niirob-inc/notify-cli/cmd/notify@v1.0.0), else dev.
 func buildVersion() string {
 	if version != "dev" {
 		return version
