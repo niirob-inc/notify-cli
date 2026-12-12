@@ -19,10 +19,11 @@ import (
 // server's log.
 
 func mcpCommand(ctx context.Context, d Deps, args []string) error {
-	fs := flags(d, "mcp", "[--live] [--read-only] [--max-live-sends N]\n\nAdd it to an agent, e.g. claude mcp add notify-me -- notify mcp")
+	fs := flags(d, "mcp", "[--live [--require-approval]] [--read-only] [--max-live-sends N]\n\nAdd it to an agent, e.g. claude mcp add notify-me -- notify mcp")
 	live := fs.Bool("live", false, "allow sends with a live key (each needs a quote_message confirmation)")
 	readOnly := fs.Bool("read-only", false, "never send or cancel, whatever the key")
 	maxSends := fs.Int("max-live-sends", 10, "live sends allowed per session")
+	mustApprove := fs.Bool("require-approval", false, "with --live: refuse sends when the agent app cannot ask you to approve each one")
 	apiFlag := fs.String("api-url", "", "API address")
 	if err := parse(fs, args); err != nil {
 		return err
@@ -34,7 +35,10 @@ func mcpCommand(ctx context.Context, d Deps, args []string) error {
 	if err != nil {
 		return err
 	}
-	mode, err := decideMode(s.env(), *live, *readOnly, *maxSends)
+	if *mustApprove && !*live {
+		return usageError{"--require-approval goes with --live"}
+	}
+	mode, err := decideMode(s.env(), *live, *readOnly, *mustApprove, *maxSends)
 	if err != nil {
 		return err
 	}
@@ -70,6 +74,10 @@ func (m mcpMode) describe() string {
 	case m.ReadOnly:
 		return "LIVE key, read-only: sending needs notify mcp --live"
 	default:
-		return fmt.Sprintf("LIVE: real messages, real money; each send needs a quote confirmation; at most %d sends this session", m.MaxSends)
+		approval := "you approve each send in your agent app when it can ask"
+		if m.MustApprove {
+			approval = "you approve each send in your agent app; apps that cannot ask cannot send"
+		}
+		return fmt.Sprintf("LIVE: real messages, real money; each send needs a quote confirmation and %s; at most %d sends this session", approval, m.MaxSends)
 	}
 }

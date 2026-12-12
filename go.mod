@@ -2,7 +2,7 @@ module github.com/niirob-inc/notify-cli
 
 go 1.25.0
 
-require github.com/niirob-inc/notify-me-go v0.1.0
+require github.com/niirob-inc/notify-me-go v0.2.0
 
 require (
 	github.com/google/jsonschema-go v0.4.3 // indirect
