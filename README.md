@@ -1,3 +1,5 @@
+> **Deprecated.** notify-me is now **Sendgong**. Use [github.com/sendgong/cli](https://github.com/sendgong/cli) (`curl -fsSL https://raw.githubusercontent.com/sendgong/cli/main/install.sh | sh`) instead; this repository is archived and gets no further releases.
+
 # notify
 
 The command line for [notify-me](https://docs.notify.sys.codeinsyt.com):
@@ -49,3 +51,4 @@ published here so `go install` works and the binaries can be checked against
 the code. Report problems to info@codeinsyt.com.
 
 MIT licensed.
+

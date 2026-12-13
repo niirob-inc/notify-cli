@@ -1,3 +1,4 @@
+// Deprecated: notify-me is now Sendgong; use github.com/sendgong/cli.
 module github.com/niirob-inc/notify-cli
 
 go 1.25.0
